@@ -1,0 +1,31 @@
+(() => {
+  const links = Array.from(document.querySelectorAll('.image-link'));
+  if (!links.length || !window.HTMLDialogElement || typeof HTMLDialogElement.prototype.showModal !== 'function') return;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'image-dialog';
+  const fr = document.documentElement.lang === 'fr';
+  dialog.setAttribute('aria-label', fr ? 'Agrandissement de l’image' : 'Image preview');
+  dialog.innerHTML = '<div class="dialog-bar"><a class="dialog-open" target="_blank" rel="noopener noreferrer"></a><button type="button" class="dialog-close"></button></div><img class="dialog-image" alt=""><p class="dialog-caption"></p>';
+  document.body.append(dialog);
+  const close = dialog.querySelector('.dialog-close');
+  const open = dialog.querySelector('.dialog-open');
+  const image = dialog.querySelector('.dialog-image');
+  const caption = dialog.querySelector('.dialog-caption');
+  close.textContent = fr ? 'Fermer ✕' : 'Close ✕';
+  open.textContent = fr ? 'Ouvrir l’original ↗' : 'Open original ↗';
+  let active;
+  links.forEach(link => link.addEventListener('click', event => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    active = link;
+    image.src = link.href;
+    image.alt = link.querySelector('img')?.alt || '';
+    caption.textContent = link.closest('figure')?.querySelector('figcaption')?.textContent || '';
+    open.href = link.href;
+    dialog.showModal();
+    close.focus();
+  }));
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { image.removeAttribute('src'); active?.focus(); });
+})();
