@@ -233,3 +233,9 @@ figcaption{padding:13px 17px;font-size:14px;color:var(--muted);line-height:1.55}
 .bench-copy h3{margin:0 0 12px}
 @media(max-width:900px){.reniflard-architecture{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.reniflard-architecture{gap:9px}.reniflard-architecture li{padding:14px 12px}.reniflard-architecture strong{font-size:16px}.reniflard-architecture p{font-size:13px}.bench-layout{grid-template-columns:1fr;gap:15px}.circuit-actions{justify-content:flex-start}.reniflard-hero .image-link img{max-height:none}.circuit-figure .zoom-action{font-size:10px;right:7px;bottom:7px}}
+
+/* Keep all four wheels visible on the open-chassis concept. */
+.card-media.reniflard{background:#303030}
+.card-media.reniflard img{object-fit:contain;object-position:center}
+.reniflard-hero .image-link{background:#303030}
+.reniflard-hero .image-link img{object-fit:contain;object-position:center}
