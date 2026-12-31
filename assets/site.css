@@ -207,3 +207,29 @@ figcaption{padding:13px 17px;font-size:14px;color:var(--muted);line-height:1.55}
 @media(min-width:761px) and (max-width:900px){
  .timeline-demo{padding:16px 15px}.timeline-events{grid-template-columns:1fr;gap:12px;padding-left:23px;margin-top:15px}.timeline-events::before{left:6px;right:auto;top:12px;bottom:12px;height:auto;width:2px}.timeline-event{height:auto;display:block}.timeline-event::after{display:none}.timeline-event i{left:-17px;top:50%}.timeline-card{padding:14px;font-size:14px}.timeline-card strong{font-size:16px}
 }
+
+/* Reniflard: concept rendering, functional study and bench documentation. */
+.card-media.reniflard{display:block;padding:0;background:#252b29}
+.card-media.reniflard img{width:100%;height:100%;object-fit:cover;object-position:50% 53%;border-radius:0}
+.card-media.reniflard .concept-label{left:13px;bottom:13px;font-size:11px;background:#142a27ee}
+.reniflard-hero .image-link{background:#242827}
+.reniflard-hero .image-link img{width:100%;max-height:590px;height:auto;object-fit:cover;object-position:center 55%}
+.reniflard-architecture{list-style:none;padding:0;margin:20px 0 17px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.reniflard-architecture li{border:1px solid var(--line);border-radius:10px;padding:20px 17px 19px;background:white;min-width:0}
+.reniflard-architecture li:first-child{border-top:3px solid #12624e}
+.reniflard-architecture li:nth-child(2){border-top:3px solid #b46b33}
+.reniflard-architecture li:nth-child(3){border-top:3px solid #b46b33}
+.reniflard-architecture li:nth-child(4){border-top:3px solid #64766c}
+.reniflard-architecture .arch-kicker{display:block;font-size:12px;color:var(--muted);font-weight:680;margin-bottom:5px}
+.reniflard-architecture strong{font-size:18px;line-height:1.3;letter-spacing:-.02em;display:block;margin-bottom:10px}
+.reniflard-architecture p{font-size:14px;line-height:1.55}
+.arch-note{margin-top:0!important;margin-bottom:0!important}
+.circuit-copy{margin-bottom:20px}
+.circuit-figure .image-link{background:#f3f6f3}
+.circuit-figure img{width:100%;height:auto}
+.circuit-actions{margin-top:12px;display:flex;justify-content:flex-end}
+.circuit-actions .button{font-size:13px;padding:8px 13px}
+.bench-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:26px;margin-top:30px}
+.bench-copy h3{margin:0 0 12px}
+@media(max-width:900px){.reniflard-architecture{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.reniflard-architecture{gap:9px}.reniflard-architecture li{padding:14px 12px}.reniflard-architecture strong{font-size:16px}.reniflard-architecture p{font-size:13px}.bench-layout{grid-template-columns:1fr;gap:15px}.circuit-actions{justify-content:flex-start}.reniflard-hero .image-link img{max-height:none}.circuit-figure .zoom-action{font-size:10px;right:7px;bottom:7px}}
