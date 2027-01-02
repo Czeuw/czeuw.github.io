@@ -253,3 +253,11 @@ figcaption{padding:13px 17px;font-size:14px;color:var(--muted);line-height:1.55}
 .contact small{color:#d2e3db}
 @media(max-width:760px){.contact form{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.contact .actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.contact .actions button{grid-column:1/-1}.contact .button{padding-inline:10px;gap:6px}}
+
+.contact .consent{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-weight:400}
+.contact .consent input{flex:0 0 20px;width:20px;height:20px;padding:0;margin:3px 0 0;accent-color:#b4edcf;cursor:pointer}
+.contact .privacy{font-size:14px;color:#d2e3db}
+.contact .privacy summary{cursor:pointer;width:fit-content}
+.contact .privacy a{text-decoration:underline;text-underline-offset:3px}
+.contact .privacy p{max-width:80ch}
+.contact #write{scroll-margin-top:12px}
