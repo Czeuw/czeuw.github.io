@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="fr" href="https://czeuw.github.io/fr/">
 <link rel="alternate" hreflang="x-default" href="https://czeuw.github.io/">
 <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/site.css?v=contact-toggle">
+<link rel="stylesheet" href="../assets/site.css?v=contact-consent1">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Maxime Van Dievoet">
 <meta property="og:title" content="Maxime Van Dievoet | Digital Program Manager, Belgique">
@@ -56,14 +56,19 @@
 <div class="contact-layout"><h2>Contact</h2><div class="actions">
 <a class="button secondary" href="https://be.linkedin.com/in/maxime-van-dievoet">LinkedIn <span aria-hidden="true">↗</span></a>
 <a class="button secondary" href="https://github.com/Czeuw">GitHub <span aria-hidden="true">↗</span></a>
-<button type="button" class="button primary" id="write" aria-expanded="false" aria-controls="message-form" hidden><span>M’écrire</span><span class="arrow" aria-hidden="true">＋</span></button>
+<button type="button" class="button primary" id="write" aria-expanded="false" aria-controls="message-form" hidden><span>E-mail</span><span class="arrow" aria-hidden="true">＋</span></button>
 </div></div>
-<form id="message-form" method="post" hidden>
+<form id="message-form" action="https://formspree.io/f/xljnkndb" method="post" hidden>
 <label>Nom (facultatif)<input name="name" autocomplete="name" maxlength="120"></label>
 <label>Votre e-mail<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
 <label class="wide">Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label>
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
-<div class="wide send"><button type="submit" class="button primary" disabled>Envoyer</button><small>Formspree transmet votre message à Maxime.</small></div>
+<label class="wide consent"><input type="checkbox" name="consent" value="contact-v1" required aria-describedby="privacy-note"><span>J’accepte que Maxime Van Dievoet utilise les données de ce formulaire pour traiter ma demande et me répondre. *</span></label>
+<details class="wide privacy"><summary>Données personnelles et RGPD</summary>
+<p id="privacy-note">Formspree traite et transmet votre message, votre e-mail et votre nom éventuel à Maxime Van Dievoet, responsable du traitement. Ce service transfère des données aux États-Unis. <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Politique de confidentialité de Formspree ↗</a></p>
+<p>Vous pouvez retirer votre consentement ou demander à consulter, rectifier ou effacer vos données via ce formulaire ou par <a href="https://be.linkedin.com/in/maxime-van-dievoet">LinkedIn</a>. Vous pouvez aussi déposer une réclamation auprès de votre autorité de protection des données.</p>
+</details>
+<div class="wide send"><button type="submit" class="button primary">Envoyer</button><small>* Consentement obligatoire pour envoyer le message.</small></div>
 </form>
 </div></section>
 <script>
@@ -76,7 +81,7 @@
     form.hidden = !open;
     button.setAttribute('aria-expanded', String(open));
     label.textContent = open ? 'Fermer' : initial;
-    if (open) form.elements.namedItem('name').focus();
+    if (open) { button.scrollIntoView({block:'start'}); form.elements.namedItem('name').focus({preventScroll:true}); }
     else button.focus();
   }
   button.hidden = false;
@@ -84,12 +89,6 @@
   form.addEventListener('keydown', event => {
     if (event.key === 'Escape') toggle(false);
   });
-  const endpoint = form.getAttribute('action');
-  if (endpoint && /^https:\/\/formspree\.io\/f\/[a-z0-9]+$/.test(endpoint)) {
-    form.querySelector('button').disabled = false;
-  } else {
-    form.addEventListener('submit', event => event.preventDefault());
-  }
 })();
 </script>
 </main>
