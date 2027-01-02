@@ -2,6 +2,7 @@
   'use strict';
   if (location.hostname !== 'czeuw.github.io') return;
   const fr = document.documentElement.lang.startsWith('fr');
+  const privacyURL = fr ? '/fr/confidentialite/' : '/privacy/';
   const key = 'portfolio-stats-v1';
   const privacySignal = navigator.globalPrivacyControl || navigator.doNotTrack === '1';
   let choice;
@@ -9,20 +10,20 @@
   let enabled = false, started = false, counted = false;
   const settings = document.createElement('button');
   settings.type = 'button';
-  settings.textContent = fr ? 'Statistiques' : 'Analytics';
+  settings.textContent = fr ? 'Gérer mes choix' : 'Privacy settings';
   settings.style.cssText = 'background:none;border:none;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline';
   document.querySelector('.footer-links')?.append(settings);
   const panel = document.createElement('aside');
   panel.lang = fr ? 'fr' : 'en';
   panel.setAttribute('aria-label', settings.textContent);
-  panel.style.cssText = 'position:fixed;bottom:14px;right:14px;z-index:1000;width:min(380px,calc(100% - 28px));max-height:80vh;overflow:auto;background:white;color:#142a27;border:1px solid #c8d8d0;border-radius:12px;padding:16px;box-shadow:0 6px 26px #102f2926;font:14px/1.5 system-ui';
-  panel.innerHTML = (fr ? 'Autoriser GoatCounter à mesurer les visites et les clics sur ce site ? Vous pouvez modifier ce choix en bas de page.' : 'Allow GoatCounter to measure visits and clicks on this site? You can change this choice in the footer.') +
-    ' <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">' + (fr ? 'Confidentialité' : 'Privacy') + '</a><div style="display:flex;gap:10px;margin-top:12px"></div>';
+  panel.style.cssText = 'position:fixed;bottom:14px;right:14px;z-index:1000;width:min(354px,calc(100% - 28px));max-height:80vh;overflow:auto;background:white;color:#142a27;border:1px solid #c8d8d0;border-radius:12px;padding:14px;box-shadow:0 3px 16px #102f2917;font:14px/1.5 system-ui';
+  panel.innerHTML = (fr ? 'Avec votre accord, ce site établit des statistiques de fréquentation et d’utilisation.' : 'With your permission, this site collects statistics about visits and site usage.') +
+    ' <a href="' + privacyURL + '" style="color:#12624e;text-decoration:underline;text-underline-offset:2px">' + (fr ? 'En savoir plus' : 'Learn more') + '</a><div style="display:flex;gap:8px;margin-top:10px"></div>';
   for (const allow of [false,true]) {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = allow ? (fr ? 'Accepter' : 'Accept') : (fr ? 'Refuser' : 'Decline');
-    b.style.cssText = 'flex:1;background:#104538;color:white;border:0;border-radius:7px;min-height:44px;font:inherit;cursor:pointer';
+    b.style.cssText = 'flex:1;background:#f1f6f3;color:#104538;border:1px solid #c7d9d1;border-radius:7px;min-height:44px;font:inherit;cursor:pointer';
     b.onclick = () => {
       try { localStorage.setItem(key, allow ? 'yes' : 'no'); } catch {}
       panel.hidden = true;
@@ -32,7 +33,8 @@
     panel.querySelector('div').append(b);
   }
   document.body.append(panel);
-  panel.hidden = !!choice || !!privacySignal;
+  panel.hidden = location.pathname.startsWith(privacyURL) || !!choice || !!privacySignal;
+  document.querySelector('#manage-stats')?.addEventListener('click', () => settings.click());
   settings.onclick = () => { panel.hidden = false; panel.querySelector('button').focus(); };
   window.addEventListener('storage', e => { if (e.key === key) activate(e.newValue === 'yes'); });
   const page = location.pathname.replace(/index\.html$/, '');
