@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="fr" href="https://czeuw.github.io/fr/">
 <link rel="alternate" hreflang="x-default" href="https://czeuw.github.io/">
 <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/site.css?v=compact-name">
+<link rel="stylesheet" href="../assets/site.css?v=contact-consent1">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Maxime Van Dievoet">
 <meta property="og:title" content="Maxime Van Dievoet | Digital Program Manager, Belgique">
@@ -52,7 +52,45 @@
 <div class="card-body"><p class="card-category">Gestion de l’information</p><h3>Timeline</h3><p class="card-subtitle">Visualisation chronologique d’échanges par e-mail</p><p class="card-summary">Timeline est un projet personnel de logiciel consacré à l’organisation des conversations par e-mail et à leur consultation via des vues chronologiques et la recherche.</p><ul class="tags"><li>Organisation de l’information</li><li>E-mail</li><li>Visualisation de données</li></ul><span class="card-cta">Consulter le projet <span class="arrow" aria-hidden="true">→</span></span></div></a></article></div></section>
 <section class="section" id="expertise"><div class="section-heading"><h2>Expérience professionnelle</h2></div><div class="experience-grid"><article class="experience-card"><h3>iO Belgium</h3><p><strong>Lead Program Manager · depuis 2022</strong></p><p style="margin-top:8px">Pilotage de programmes digitaux, coordination des équipes projet, gestion des priorités, besoins métier, budgets et relations clients, ainsi que gestion de services IT et gouvernance.</p></article><article class="experience-card"><h3>Big Bad Wolf</h3><p><strong>Digital Project Manager · 2018–2022</strong></p><p style="margin-top:8px">Pilotage de projets interactifs et immersifs (AR, VR, MR), sites et applications web et mobiles, de la conception à la livraison : équipes, planning, budget et suivi client.</p></article><article class="experience-card"><h3>Mediawire</h3><p><strong>Consultant en transformation digitale (freelance) · 2011–2018</strong></p><p style="margin-top:8px">Conseil en stratégie et transformation digitales, coordination de projets, analyse et optimisation des processus, marketing digital et mesure de performance.</p></article></div><p style="margin-top:24px;color:var(--text);max-width:85ch">Mon parcours comprend également une expérience en développement commercial chez IDWEAVER (2013–2014) et un stage en planification média digitale chez Aegis Media (2009–2010).</p></section>
 <section class="section" id="about"><div class="section-heading"><h2>À propos</h2></div><div class="about-layout"><p>J’ai suivi des formations en publicité, gestion de projet et data science. En parallèle de mon activité professionnelle, je développe des projets personnels autour du développement logiciel, de l’intelligence artificielle appliquée, de la robotique et de l’électronique embarquée.</p><div class="language-info"><h3>Langues</h3><p>Français, anglais et néerlandais.</p></div></div></section>
-</div><section id="contact" class="contact"><div class="wrap contact-layout"><div><h2>Contact</h2><p>Profil professionnel et dépôts publics.</p></div><div class="actions"><a class="button primary" href="https://be.linkedin.com/in/maxime-van-dievoet">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a><a class="button secondary" href="https://github.com/Czeuw">GitHub · Czeuw <span class="arrow" aria-hidden="true">↗</span></a></div></div></section>
+</div><section id="contact" class="contact"><div class="wrap">
+<div class="contact-layout"><h2>Contact</h2><div class="actions">
+<a class="button secondary" href="https://be.linkedin.com/in/maxime-van-dievoet">LinkedIn <span aria-hidden="true">↗</span></a>
+<a class="button secondary" href="https://github.com/Czeuw">GitHub <span aria-hidden="true">↗</span></a>
+<button type="button" class="button primary" id="write" aria-expanded="false" aria-controls="message-form" hidden><span>E-mail</span><span class="arrow" aria-hidden="true">＋</span></button>
+</div></div>
+<form id="message-form" action="https://formspree.io/f/xljnkndb" method="post" hidden>
+<label>Nom (facultatif)<input name="name" autocomplete="name" maxlength="120"></label>
+<label>Votre e-mail<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+<label class="wide">Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label>
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+<label class="wide consent"><input type="checkbox" name="consent" value="contact-v1" required aria-describedby="privacy-note"><span>J’accepte que Maxime Van Dievoet utilise les données de ce formulaire pour traiter ma demande et me répondre. *</span></label>
+<details class="wide privacy"><summary>Données personnelles et RGPD</summary>
+<p id="privacy-note">Formspree traite et transmet votre message, votre e-mail et votre nom éventuel à Maxime Van Dievoet, responsable du traitement. Ce service transfère des données aux États-Unis. <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Politique de confidentialité de Formspree ↗</a></p>
+<p>Vous pouvez retirer votre consentement ou demander à consulter, rectifier ou effacer vos données via ce formulaire ou par <a href="https://be.linkedin.com/in/maxime-van-dievoet">LinkedIn</a>. Vous pouvez aussi déposer une réclamation auprès de votre autorité de protection des données.</p>
+</details>
+<div class="wide send"><button type="submit" class="button primary">Envoyer</button><small>* Consentement obligatoire pour envoyer le message.</small></div>
+</form>
+</div></section>
+<script>
+(() => {
+  const button = document.getElementById('write');
+  const form = document.getElementById('message-form');
+  const label = button.firstElementChild;
+  const initial = label.textContent;
+  function toggle(open) {
+    form.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'Fermer' : initial;
+    if (open) { button.scrollIntoView({block:'start'}); form.elements.namedItem('name').focus({preventScroll:true}); }
+    else button.focus();
+  }
+  button.hidden = false;
+  button.addEventListener('click', () => toggle(form.hidden));
+  form.addEventListener('keydown', event => {
+    if (event.key === 'Escape') toggle(false);
+  });
+})();
+</script>
 </main>
 <footer class="footer"><div class="wrap"><span>Maxime Van Dievoet · Belgique</span><div class="footer-links"><a href="https://be.linkedin.com/in/maxime-van-dievoet">LinkedIn</a><a href="https://github.com/Czeuw">GitHub</a><a href="#main">Retour en haut ↑</a></div></div></footer>
 </body>
