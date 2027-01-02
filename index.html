@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="fr" href="https://czeuw.github.io/fr/">
 <link rel="alternate" hreflang="x-default" href="https://czeuw.github.io/">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/site.css?v=compact-name">
+<link rel="stylesheet" href="assets/site.css?v=contact-toggle">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Maxime Van Dievoet">
 <meta property="og:title" content="Maxime Van Dievoet | Digital Program Manager, Belgium">
@@ -53,7 +53,46 @@
 <div class="card-body"><p class="card-category">Information management</p><h3>Timeline</h3><p class="card-subtitle">Chronological view of email conversations</p><p class="card-summary">Timeline is a personal software project focused on organising email conversations and making exchanges easier to review through chronological views and search.</p><ul class="tags"><li>Information organisation</li><li>Email</li><li>Data visualisation</li></ul><span class="card-cta">View project <span class="arrow" aria-hidden="true">→</span></span></div></a></article></div></section>
 <section class="section" id="expertise"><div class="section-heading"><h2>Professional experience</h2></div><div class="experience-grid"><article class="experience-card"><h3>iO Belgium</h3><p><strong>Lead Program Manager · since 2022</strong></p><p style="margin-top:8px">Digital program management, project team coordination, business needs, prioritisation, budgets and client relationships, alongside IT service management and governance.</p></article><article class="experience-card"><h3>Big Bad Wolf</h3><p><strong>Digital Project Manager · 2018–2022</strong></p><p style="margin-top:8px">Delivery of interactive and immersive (AR, VR, MR) projects, websites, web and mobile applications, from concept to delivery: teams, schedule, budget and client coordination.</p></article><article class="experience-card"><h3>Mediawire</h3><p><strong>Digital Transformation Consultant (freelance) · 2011–2018</strong></p><p style="margin-top:8px">Digital strategy and transformation consulting, project coordination, process analysis and optimisation, digital marketing and performance measurement.</p></article></div><p style="margin-top:24px;color:var(--text);max-width:85ch">My earlier experience also includes business development at IDWEAVER (2013–2014) and a digital media planning internship at Aegis Media (2009–2010).</p></section>
 <section class="section" id="about"><div class="section-heading"><h2>About me</h2></div><div class="about-layout"><p>My training includes advertising, project management and data science. Alongside my professional work, I develop personal projects in software development, applied AI, robotics and embedded electronics.</p><div class="language-info"><h3>Languages</h3><p>French, English and Dutch.</p></div></div></section>
-</div><section id="contact" class="contact"><div class="wrap contact-layout"><div><h2>Contact</h2><p>Professional profile and public repositories.</p></div><div class="actions"><a class="button primary" href="https://be.linkedin.com/in/maxime-van-dievoet">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a><a class="button secondary" href="https://github.com/Czeuw">GitHub · Czeuw <span class="arrow" aria-hidden="true">↗</span></a></div></div></section>
+</div><section id="contact" class="contact"><div class="wrap">
+<div class="contact-layout"><h2>Contact</h2><div class="actions">
+<a class="button secondary" href="https://be.linkedin.com/in/maxime-van-dievoet">LinkedIn <span aria-hidden="true">↗</span></a>
+<a class="button secondary" href="https://github.com/Czeuw">GitHub <span aria-hidden="true">↗</span></a>
+<button type="button" class="button primary" id="write" aria-expanded="false" aria-controls="message-form" hidden><span>Email me</span><span class="arrow" aria-hidden="true">＋</span></button>
+</div></div>
+<form id="message-form" method="post" hidden>
+<label>Name (optional)<input name="name" autocomplete="name" maxlength="120"></label>
+<label>Your email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+<label class="wide">Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label>
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+<div class="wide send"><button type="submit" class="button primary" disabled>Send</button><small>Formspree forwards your message to Maxime.</small></div>
+</form>
+</div></section>
+<script>
+(() => {
+  const button = document.getElementById('write');
+  const form = document.getElementById('message-form');
+  const label = button.firstElementChild;
+  const initial = label.textContent;
+  function toggle(open) {
+    form.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'Close' : initial;
+    if (open) form.elements.namedItem('name').focus();
+    else button.focus();
+  }
+  button.hidden = false;
+  button.addEventListener('click', () => toggle(form.hidden));
+  form.addEventListener('keydown', event => {
+    if (event.key === 'Escape') toggle(false);
+  });
+  const endpoint = form.getAttribute('action');
+  if (endpoint && /^https:\/\/formspree\.io\/f\/[a-z0-9]+$/.test(endpoint)) {
+    form.querySelector('button').disabled = false;
+  } else {
+    form.addEventListener('submit', event => event.preventDefault());
+  }
+})();
+</script>
 </main>
 <footer class="footer"><div class="wrap"><span>Maxime Van Dievoet · Belgium</span><div class="footer-links"><a href="https://be.linkedin.com/in/maxime-van-dievoet">LinkedIn</a><a href="https://github.com/Czeuw">GitHub</a><a href="#main">Back to top ↑</a></div></div></footer>
 </body>
