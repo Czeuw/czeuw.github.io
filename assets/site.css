@@ -239,3 +239,17 @@ figcaption{padding:13px 17px;font-size:14px;color:var(--muted);line-height:1.55}
 .card-media.reniflard img{object-fit:contain;object-position:center}
 .reniflard-hero .image-link{background:#303030}
 .reniflard-hero .image-link img{object-fit:contain;object-position:center}
+
+.contact button{font-family:inherit;cursor:pointer;line-height:inherit}
+.contact [hidden]{display:none}
+.contact [aria-expanded=true] .arrow{transform:rotate(45deg)}
+.contact form{margin-top:24px;padding-top:24px;border-top:1px solid #54766a;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.contact label{display:grid;gap:6px;font-size:15px;font-weight:600;min-width:0}
+.contact .wide{grid-column:1/-1}
+.contact input,.contact textarea{box-sizing:border-box;width:100%;min-width:0;padding:10px 12px;border:1px solid #78998b;background:#f4f6f3;color:var(--ink);border-radius:8px;font:400 16px/1.5 var(--sans)}
+.contact textarea{resize:vertical;min-height:120px}
+.contact :focus-visible{outline:3px solid #a6e8cc;outline-offset:3px}
+.contact .send{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.contact small{color:#d2e3db}
+@media(max-width:760px){.contact form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.contact .actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.contact .actions button{grid-column:1/-1}.contact .button{padding-inline:10px;gap:6px}}
